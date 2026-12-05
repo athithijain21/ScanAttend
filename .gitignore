@@ -1,0 +1,30 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Environment variables
+.env
+.env.*
+
+# Keep example environment file
+!.env.example
+
+# Database
+*.db
+*.sqlite3
+
+# Frontend
+node_modules/
+dist/
+build/
+
+# Generated files
+storage/
+uploads/
+
+# IDE
+.vscode/

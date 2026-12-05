@@ -1,0 +1,49 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-scanattend}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-scanattend}
+      POSTGRES_DB: ${POSTGRES_DB:-scanattend}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scanattend"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      APP_ENV: production
+      SECRET_KEY: ${SECRET_KEY:-change-this-to-a-long-random-secret-in-production}
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-scanattend}:${POSTGRES_PASSWORD:-scanattend}@db:5432/${POSTGRES_DB:-scanattend}
+      CORS_ORIGINS: http://localhost:3000,http://localhost:5173
+      STORAGE_DIR: /app/backend/storage
+      CONTINUO_EXPORT_DIR: /app/backend/storage/exports
+      MODEL_WEIGHTS_PATH: /app/ml/weights/mark_cnn.pt
+      IMAGE_RETENTION_DAYS: 30
+      CONFIDENCE_THRESHOLD: 0.85
+    volumes:
+      - scan_storage:/app/backend/storage
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  scan_storage:

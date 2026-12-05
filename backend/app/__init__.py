@@ -1,0 +1,1 @@
+"""ScanAttend backend package."""

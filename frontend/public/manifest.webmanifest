@@ -1,0 +1,17 @@
+{
+  "name": "ScanAttend Faculty Scanner",
+  "short_name": "ScanAttend",
+  "description": "Photograph paper attendance sheets, verify flagged marks, and export to Continuo.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1e3a5f",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
